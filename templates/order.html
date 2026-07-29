@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Order Suman | My Lola's Fresh & Yummy Suman</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <h1>🌿 My Lola's Fresh & Yummy Suman</h1>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/#about">About</a>
+        <a href="/#products">Menu</a>
+        <a href="/#contact">Contact</a>
+    </nav>
+</header>
+
+
+<section class="order-page">
+
+    <div class="order-image">
+        <img
+            src="{{ url_for('static', filename='images/suman.png') }}"
+            alt="My Lola's Fresh & Yummy Suman"
+        >
+
+        <div class="image-caption">
+            ❤️ Freshly made with Lola's love
+        </div>
+    </div>
+
+
+    <div class="order-form">
+
+        <div class="small-title">
+            ❤️ MADE WITH LOVE
+        </div>
+
+        <h2>Order Your Suman</h2>
+
+        <p class="order-intro">
+            Tell us what you'd like and where we should deliver it.
+        </p>
+
+
+        <form action="/order" method="POST">
+
+            <div class="form-section">
+
+                <h3>👤 Your Information</h3>
+
+                <label>Full Name</label>
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter your full name"
+                    required
+                >
+
+
+                <label>Phone Number</label>
+                <input
+                    type="tel"
+                    name="phone"
+                    placeholder="09XXXXXXXXX"
+                    required
+                >
+
+
+                <label>Delivery Address</label>
+                <textarea
+                    name="address"
+                    placeholder="House number, street, barangay, Mati City..."
+                    required
+                ></textarea>
+
+            </div>
+
+
+            <div class="form-section">
+
+                <h3>🌿 Choose Your Suman</h3>
+
+                <label>Suman Type</label>
+
+                <select name="suman" required>
+                    <option value="">-- Choose Suman --</option>
+                    <option value="Classic Suman">🌿 Classic Suman</option>
+                    <option value="Sweet Suman">🍯 Sweet Suman</option>
+                    <option value="Special Suman">❤️ Special Suman</option>
+                </select>
+
+
+                <label>How Many?</label>
+
+                <input
+                    type="number"
+                    name="quantity"
+                    min="1"
+                    value="1"
+                    required
+                >
+
+
+                <label>Order Notes</label>
+
+                <textarea
+                    name="notes"
+                    placeholder="Any special instructions?"
+                ></textarea>
+
+            </div>
+
+
+            <button class="place-order" type="submit">
+                ❤️ Place My Order
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<footer>
+    <p>© 2026 My Lola's Fresh & Yummy Suman</p>
+</footer>
+
+
+</body>
+</html>

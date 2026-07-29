@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lola's Admin Login</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-family: Arial, sans-serif;
+
+            background:
+                linear-gradient(
+                    rgba(91, 50, 30, .85),
+                    rgba(91, 50, 30, .85)
+                ),
+                #fff1c9;
+
+            color: #4b2b1d;
+        }
+
+        .login-box {
+
+            width: 90%;
+            max-width: 420px;
+
+            background: #fffaf0;
+
+            padding: 40px;
+
+            border-radius: 25px;
+
+            box-shadow:
+                0 20px 50px rgba(0,0,0,.25);
+
+            text-align: center;
+
+            animation: appear .5s ease;
+        }
+
+        @keyframes appear {
+
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+        .logo {
+            font-size: 55px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            margin: 0;
+            color: #6b3e26;
+        }
+
+        p {
+            color: #80604c;
+        }
+
+        input {
+
+            width: 100%;
+
+            padding: 14px;
+
+            margin: 8px 0;
+
+            border: 1px solid #d6c2ae;
+
+            border-radius: 12px;
+
+            font-size: 16px;
+
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #a85d1c;
+        }
+
+        button {
+
+            width: 100%;
+
+            margin-top: 15px;
+
+            padding: 14px;
+
+            border: none;
+
+            border-radius: 25px;
+
+            background: #a85d1c;
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            opacity: .9;
+        }
+
+        .error {
+
+            background: #ffe0e0;
+
+            color: #a00000;
+
+            padding: 10px;
+
+            border-radius: 10px;
+
+            margin-bottom: 15px;
+        }
+
+        .back {
+
+            display: inline-block;
+
+            margin-top: 20px;
+
+            color: #6b3e26;
+
+            text-decoration: none;
+
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="login-box">
+
+        <div class="logo">🌿</div>
+
+        <h1>Lola's Admin</h1>
+
+        <p>Private order dashboard</p>
+
+        {% if error %}
+
+            <div class="error">
+                {{ error }}
+            </div>
+
+        {% endif %}
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="username"
+                placeholder="Admin username"
+                required
+            >
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Admin password"
+                required
+            >
+
+            <button type="submit">
+                🔐 Login to Orders
+            </button>
+
+        </form>
+
+        <a class="back" href="/">
+            ← Back to Lola's Suman
+        </a>
+
+    </div>
+
+</body>
+
+</html>
